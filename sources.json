@@ -1,0 +1,89 @@
+{
+  "edition": "three-monsters-v1",
+  "title": "Three Monsters on One Floppy",
+  "retrieved_at": "2026-12-31",
+  "voice": {
+    "name": "Kanti Tiny",
+    "version": "1.0.1",
+    "github_tag": "https://github.com/kantiai/kanti-tts/releases/tag/v1.0.1",
+    "github_commit": "885c4bd9a292bd1538ec7192a98d0431f23ce520",
+    "npm_package": "kanti-tts@1.0.1",
+    "npm_tarball_url": "https://registry.npmjs.org/kanti-tts/-/kanti-tts-1.0.1.tgz",
+    "npm_sha512_b64": "WCmJGDjwhzLkkGyDftinby3SBrrVOnK9unICn4vWX03T1megiSY6ANKGGeCt+AV2wCC4wsU/gNjpK/9f9uQgBQ==",
+    "license": "Apache-2.0"
+  },
+  "books": [
+    {
+      "id": "dracula",
+      "title": "Dracula",
+      "author": "Bram Stoker",
+      "year": 1897,
+      "source_file": "345-0.txt",
+      "source_url": "https://www.gutenberg.org/files/345/345-0.txt",
+      "source_bytes": 870683,
+      "sha256": "8cf05c0f0ac5b282d84f2fb36dbccd744bdb5bce7b5612438a63b43cbe27b472",
+      "rights": "Public domain novel first published 1897. Provider wrappers, distribution notices, duplicate contents list, and trailing publisher advertisements removed; complete narrative of 27 chapters and closing note through THE END preserved.",
+      "cuts": {
+        "start_marker": "CHAPTER I",
+        "end_marker": "THE END",
+        "dropped": [
+          "Provider header, title page, Grosset & Dunlap imprint, dedication, duplicate contents list, prefatory note",
+          "Trailing Grosset & Dunlap book advertisements after THE END and provider footer"
+        ]
+      },
+      "opener": {
+        "section_title": "Chapter II. Jonathan Harker's Journal",
+        "starts_with": "But there was no reflection of him in the mirror!",
+        "audition_notes": "Auditioned 6 passages in Kanti Tiny 1.0.1 (wolves/children of the night, mirror reflection, wall crawl, welcome/cold hand, throat grab, silent ring of wolves). Selected mirror reflection for immediate first-sentence chill and clean articulation of every word."
+      }
+    },
+    {
+      "id": "frankenstein",
+      "title": "Frankenstein",
+      "author": "Mary Shelley",
+      "year": 1818,
+      "source_file": "84-0.txt",
+      "source_url": "https://www.gutenberg.org/files/84/84-0.txt",
+      "source_bytes": 421633,
+      "sha256": "06c37d2c52d208d3d81eb12c3b10b5edbd7728b73554325ddceadbe2fb427e77",
+      "rights": "Public domain novel first published 1818 (revised 1831). Provider wrappers, distribution notices, and duplicate contents list removed; complete narrative of 4 letters, 24 chapters, and Walton's closing continuation preserved.",
+      "cuts": {
+        "start_marker": "Letter 1",
+        "end_marker": "lost in darkness and distance.",
+        "dropped": [
+          "Provider header, title block, and duplicate contents list",
+          "Provider footer"
+        ]
+      },
+      "opener": {
+        "section_title": "Chapter 5",
+        "starts_with": "He held up the curtain of the bed; and his eyes, if eyes they may be called, were fixed on me.",
+        "audition_notes": "Auditioned 6 passages in Kanti Tiny 1.0.1 (dull yellow eye opening, bed curtain awakening, wedding-night threat, moonlit casement, yellow skin description, Elizabeth lifeless). Selected bed curtain awakening for immediate first-sentence dread and clear, unclipped delivery."
+      }
+    },
+    {
+      "id": "jekyll",
+      "title": "Dr Jekyll and Mr Hyde",
+      "author": "Robert Louis Stevenson",
+      "year": 1886,
+      "source_file": "43-0.txt",
+      "source_url": "https://www.gutenberg.org/files/43/43-0.txt",
+      "source_bytes": 141171,
+      "sha256": "34b5f8b36387fe472ce79b8cdab75d4b97783265a7f71e5729dc5b9a3dc14818",
+      "rights": "Public domain novella first published 1886. Provider wrappers, distribution notices, and duplicate contents list removed; complete narrative of all 10 sections preserved.",
+      "cuts": {
+        "start_marker": "STORY OF THE DOOR",
+        "end_marker": "I bring the life of that unhappy Henry Jekyll to an end.",
+        "dropped": [
+          "Provider header, title block, and duplicate contents list",
+          "Provider footer"
+        ]
+      },
+      "opener": {
+        "section_title": "Henry Jekyll's Full Statement of the Case",
+        "starts_with": "The most racking pangs succeeded: a grinding in the bones, deadly nausea, and a horror of the spirit that cannot be exceeded at the hour of birth or death.",
+        "audition_notes": "Auditioned 6 passages in Kanti Tiny 1.0.1 (Lanyon watching transformation, waking with Hyde's hand, first transformation pangs, window terror, Carew murder, Jekyll's last hour). Selected first transformation pangs for immediate first-sentence visceral impact and clean pronunciation (avoided bedclothes/swart in hand passage)."
+      }
+    }
+  ]
+}

@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PAGE_TITLE</title>
+<meta name="description" content="PAGE_DESC">
+<link rel="canonical" href="https://kantiai.com/floppy/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PAGE_TITLE">
+<meta property="og:description" content="PAGE_DESC">
+<meta property="og:url" content="https://kantiai.com/floppy/">
+<meta property="og:image" content="https://kantiai.com/floppy/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PAGE_TITLE">
+<meta name="twitter:description" content="PAGE_DESC">
+<meta name="twitter:image" content="https://kantiai.com/floppy/og-image.png">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#090604;
+  --surface:#130e0a;
+  --surface-hi:#1c140e;
+  --line:#2b2017;
+  --ink:#f2e7d3;
+  --muted:#a89680;
+  --amber:#d48c46;
+  --crimson:#b9382c;
+  --crimson-hi:#d6483b;
+  --pen:#1b120b;
+}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
+body{
+  min-height:100svh;
+  background:radial-gradient(ellipse 85% 60% at 22% 8%, #26160b 0%, #0e0906 48%, #070503 100%);
+  font-family:Georgia,'Baskerville','Times New Roman',serif;
+  line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+a,button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{
+  outline:2px solid var(--amber);outline-offset:2px;
+}
+.wrap{
+  width:100%;
+  max-width:1060px;
+  margin:0 auto;
+  padding:14px 16px 28px;
+}
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:12px;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--line);
+}
+.brand{
+  font-size:15px;
+  letter-spacing:.01em;
+  color:var(--ink);
+  font-weight:700;
+  min-width:0;
+}
+.meta-bytes{
+  font:500 12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-variant-numeric:tabular-nums;
+  color:var(--muted);
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.stage{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:14px;
+  padding-top:12px;
+  align-items:start;
+}
+.disk-col{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.disk-frame{
+  position:relative;
+  width:min(100%, 358px);
+  aspect-ratio:1 / 1;
+  border-radius:10px;
+  overflow:hidden;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.disk-art{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  pointer-events:none;
+}
+.disk-label{
+  position:absolute;
+  left:17.2%;
+  width:65.6%;
+  top:10.8%;
+  height:49.5%;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  padding:2.5% 4.5% 2%;
+}
+.title-btn{
+  position:relative;
+  width:100%;
+  height:22.2%;
+  min-height:36px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:6px;
+  padding:0 4px 5px 6px;
+  text-align:left;
+  color:var(--pen);
+  font-family:'Bradley Hand','Segoe Print','Noteworthy','Apple Chancery',Georgia,cursive;
+  font-size:clamp(19px, 5.4vw, 25px);
+  font-weight:700;
+  line-height:1.05;
+  letter-spacing:-.01em;
+  mix-blend-mode:multiply;
+  transition:transform .12s ease,color .12s ease;
+}
+.title-btn:nth-child(1){margin-top:6%;transform:rotate(-.55deg)}
+.title-btn:nth-child(2){margin-top:1.2%;transform:rotate(.35deg)}
+.title-btn:nth-child(3){margin-top:1.2%;transform:rotate(-.3deg);font-size:clamp(13.5px, 3.65vw, 19.5px)}
+.title-btn:hover{color:#6d1711}
+.title-btn:active{transform:scale(.99)}
+.title-btn .t-name{
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.title-btn .t-mark{
+  flex-shrink:0;
+  font:700 12px ui-monospace,SFMono-Regular,Menlo,monospace;
+  color:#7a2119;
+  opacity:.65;
+  padding-bottom:2px;
+}
+.title-btn.active{color:#6d1711}
+.title-btn.active .t-name{
+  text-decoration:underline;
+  text-decoration-color:#9e241b;
+  text-decoration-thickness:2px;
+  text-underline-offset:3px;
+}
+.title-btn.active .t-mark{opacity:1}
+.label-note{
+  margin-top:auto;
+  padding:4px 6px 2px;
+  font-family:'Bradley Hand','Segoe Print','Noteworthy',Georgia,cursive;
+  font-size:clamp(11px, 3vw, 13px);
+  color:#4f3928;
+  mix-blend-mode:multiply;
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+}
+.reader{
+  min-width:0;
+  background:rgba(19,14,10,.88);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:14px 15px 15px;
+}
+.reader-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding-bottom:8px;
+  border-bottom:1px solid var(--line);
+}
+.book-meta{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+.book-title{
+  font-size:15px;
+  font-weight:700;
+  color:var(--ink);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.book-author{
+  font:500 12px system-ui,-apple-system,sans-serif;
+  color:var(--muted);
+}
+.pos{
+  font:500 12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-variant-numeric:tabular-nums;
+  color:var(--amber);
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.chap-row{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-top:8px;
+}
+#chap{
+  flex:1;
+  min-width:0;
+  background:var(--surface-hi);
+  border:1px solid var(--line);
+  border-radius:6px;
+  color:var(--ink);
+  font:500 13px system-ui,-apple-system,sans-serif;
+  padding:7px 10px;
+  text-overflow:ellipsis;
+}
+#passage{
+  margin:12px 0 10px;
+  min-height:4.4em;
+  font-size:clamp(19px, 5vw, 24px);
+  line-height:1.38;
+  color:var(--ink);
+  overflow-wrap:anywhere;
+  max-width:62ch;
+}
+#rail{
+  height:28px;
+  position:relative;
+  margin:6px 0 10px;
+}
+#ink{
+  display:block;
+  width:100%;
+  height:28px;
+}
+#rail::after{
+  content:'';
+  position:absolute;
+  top:50%;
+  left:0;
+  right:0;
+  height:1px;
+  background:rgba(212,140,70,.22);
+  pointer-events:none;
+}
+.controls{
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+  gap:8px;
+}
+.step-btn{
+  padding:10px 12px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:var(--surface-hi);
+  color:var(--ink);
+  font:600 13px system-ui,-apple-system,sans-serif;
+  min-width:72px;
+}
+.step-btn:hover:not(:disabled){border-color:var(--amber)}
+#go{
+  padding:11px 16px;
+  border-radius:8px;
+  background:var(--crimson);
+  color:#fff8ee;
+  font:700 16px Georgia,serif;
+  letter-spacing:.01em;
+  text-align:center;
+  min-height:44px;
+}
+#go:hover{background:var(--crimson-hi)}
+#range{
+  width:100%;
+  accent-color:var(--amber);
+  margin:10px 0 2px;
+  height:22px;
+  cursor:pointer;
+}
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:10px;
+  padding-top:10px;
+  border-top:1px solid var(--line);
+}
+.act-btn{
+  flex:1 1 135px;
+  padding:9px 12px;
+  border:1px solid var(--line);
+  border-radius:7px;
+  background:var(--surface-hi);
+  color:var(--ink);
+  font:600 13px system-ui,-apple-system,sans-serif;
+  text-align:center;
+}
+.act-btn:hover{border-color:var(--amber);color:#fff}
+#error{
+  min-height:1.1em;
+  margin-top:6px;
+  font:500 13px system-ui,-apple-system,sans-serif;
+  color:#f07b6e;
+}
+.foot{
+  margin-top:18px;
+  padding-top:14px;
+  border-top:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  font:400 13px system-ui,-apple-system,sans-serif;
+  color:var(--muted);
+}
+.disk-bar{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px;
+}
+.dl-primary{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:9px 14px;
+  border-radius:7px;
+  background:#241911;
+  border:1px solid var(--amber);
+  color:var(--ink);
+  font-weight:600;
+  text-decoration:none;
+}
+.dl-primary:hover{background:#312217}
+.dl-secondary{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:9px 12px;
+  border-radius:7px;
+  border:1px solid var(--line);
+  color:var(--ink);
+  text-decoration:none;
+}
+.dl-secondary:hover{border-color:var(--amber)}
+.foot-links{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px 18px;
+}
+.foot-links a{
+  color:var(--ink);
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.foot-links a:hover{color:var(--amber)}
+.foot-note{
+  font-size:12px;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+.is-file .host-only{display:none}
+@media(min-width:820px){
+  .wrap{padding:26px 28px 36px}
+  .topbar{padding-bottom:14px}
+  .brand{font-size:18px}
+  .stage{
+    grid-template-columns:minmax(360px, 430px) minmax(0, 1fr);
+    gap:32px;
+    padding-top:26px;
+    align-items:center;
+  }
+  .disk-frame{width:100%;max-width:430px}
+  .title-btn{font-size:27px}
+  .title-btn:nth-child(3){font-size:21px}
+  .label-note{font-size:14px}
+  .reader{padding:22px 24px 20px}
+  #passage{font-size:25px;min-height:5.4em;margin:16px 0 12px}
+  .foot{margin-top:28px;padding-top:16px}
+}
+@media(max-width:420px){
+  .wrap{padding:10px 12px 22px}
+  .disk-frame{width:min(100%, 332px)}
+  .reader{padding:12px 12px 13px}
+  #passage{font-size:19px;min-height:4.2em;margin:10px 0 8px}
+  .step-btn{padding:9px 8px;min-width:62px;font-size:12px}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="topbar">
+    <div class="brand" id="edition-title">EDITION_HEADING</div>
+    <div class="meta-bytes" id="top-bytes"></div>
+  </header>
+
+  <div class="stage">
+    <div class="disk-col">
+      <div class="disk-frame">
+        <img class="disk-art" src="DISK_ART_DATA_URI" alt="Matte-black 3.5-inch floppy disk with handwritten paper label">
+        <div class="disk-label" id="disk-label" role="group" aria-label="Choose a book on the floppy disk"></div>
+      </div>
+    </div>
+
+    <section class="reader" aria-label="Book reader">
+      <div class="reader-head">
+        <div class="book-meta">
+          <div class="book-title" id="book-title"></div>
+          <div class="book-author" id="book-author"></div>
+        </div>
+        <div class="pos" id="pos"></div>
+      </div>
+
+      <div class="chap-row">
+        <select id="chap" aria-label="Chapter or section"></select>
+      </div>
+
+      <div id="passage" aria-live="polite"></div>
+      <div id="rail"><canvas id="ink" width="960" height="56"></canvas></div>
+
+      <div class="controls">
+        <button id="prev" class="step-btn" type="button">&larr; Back</button>
+        <button id="go" type="button">&#9654; Listen</button>
+        <button id="next" class="step-btn" type="button">Next &rarr;</button>
+      </div>
+      <input id="range" type="range" min="0" value="0" aria-label="Book position">
+
+      <div class="actions">
+        <button id="share-line" class="act-btn" type="button">Send this line</button>
+        <button id="page-one" class="act-btn" type="button">Read from page one</button>
+      </div>
+      <div id="error" role="alert"></div>
+    </section>
+  </div>
+
+  <footer class="foot">
+    <div class="disk-bar">
+      <a id="dl-img" class="dl-primary host-only" href="MONSTER.IMG" download="MONSTER.IMG">Take the whole disk (MONSTER.IMG, 1,474,560 bytes)</a>
+      <a id="dl-htm" class="dl-secondary host-only" href="MONSTER.HTM" download="MONSTER.HTM">Download MONSTER.HTM</a>
+      <button id="save-local" class="dl-secondary" type="button" style="display:none">Save a copy of MONSTER.HTM</button>
+    </div>
+    <div class="foot-links">
+      <span class="foot-note" id="disk-accounting"></span>
+      <span>
+        <a href="https://kantiai.com/for-products/">Put the voice in a product</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://github.com/kantiai/kanti-floppy">Make disk two</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://github.com/kantiai/kanti-tts">Kanti Tiny 1.0.1</a>
+      </span>
+    </div>
+  </footer>
+</main>
+<!--CREDITS-->
+<script type="application/json" id="edition">EDITION_DATA</script>
+<script>
+const SELF_HTML='<!doctype html>\n'+document.documentElement.outerHTML
+/*AUDIO*/
+const EDITION=JSON.parse($('edition').textContent)
+const BOOKS=EDITION.books
+const go=$('go'),chap=$('chap'),range=$('range')
+const bookCache=new Map()
+let activeBook=0,parts=[],sectionStarts=[],at=0,busy=false,openedShared=false
+
+if(location.protocol==='file:'){
+  document.documentElement.classList.add('is-file')
+  $('save-local').style.display='inline-flex'
+}
+
+const ABBREV_RE=/\b(?:Mr|Mrs|Ms|Dr|St|Prof|Rev|Capt|Col|Gen|Sgt|Lt|Hon|No|Dec|Nov|Oct|Sept|Aug|Feb|Jan|etc|viz|vol|ch|p|pp|M\.D|D\.C\.L|L\.L\.D|F\.R\.S)\.$/i
+
+function splitLongSentence(sent,maxLen){
+  const out=[]
+  let rest=sent.trim()
+  while(rest.length>maxLen){
+    const win=rest.slice(0,maxLen)
+    let cut=-1
+    for(const sep of ['; ',': ','--','\u2014',', ']){
+      const idx=win.lastIndexOf(sep)
+      if(idx>=70){cut=idx+sep.length;break}
+    }
+    if(cut===-1){
+      const idx=win.lastIndexOf(' ')
+      cut=idx>=40?idx:maxLen
+    }
+    const head=rest.slice(0,cut).trim()
+    if(head)out.push(head)
+    rest=rest.slice(cut).trim()
+  }
+  if(rest)out.push(rest)
+  return out
+}
+
+function splitPassages(sectionText){
+  const paras=sectionText.trim().split(/\n\s*\n+/).map(p=>p.trim()).filter(Boolean)
+  const passages=[]
+  for(const para of paras){
+    const clean=para.replace(/\s+/g,' ').trim()
+    if(!clean)continue
+    const sents=[]
+    let start=0
+    const re=/([.!?]+(?:["'\u201d\u2019\)\]]*))(?:\s+|$)/g
+    let m
+    while((m=re.exec(clean))!==null){
+      const end=m.index+m[1].length
+      const cand=clean.slice(start,end).trim()
+      const tail=cand.replace(/["'\u201d\u2019)\]]+$/,'')
+      const nextPos=m.index+m[0].length
+      if(ABBREV_RE.test(tail)&&nextPos<clean.length)continue
+      if(tail.endsWith('...')&&nextPos<clean.length&&/[a-z]/.test(clean[nextPos]))continue
+      sents.push(cand)
+      start=nextPos
+    }
+    if(start<clean.length){
+      const rem=clean.slice(start).trim()
+      if(rem)sents.push(rem)
+    }
+    let buf=''
+    for(const sent of sents){
+      if(!sent)continue
+      if(sent.length>260){
+        if(buf){passages.push(buf);buf=''}
+        for(const c of splitLongSentence(sent,240))passages.push(c)
+        continue
+      }
+      if(!buf)buf=sent
+      else if(buf.length<72&&buf.length+1+sent.length<=185)buf=buf+' '+sent
+      else{passages.push(buf);buf=sent}
+    }
+    if(buf)passages.push(buf)
+  }
+  return passages.filter(p=>/[A-Za-z0-9]/.test(p))
+}
+
+function normalizeForSpeech(text){
+  return text
+    .replace(/_([^_]+)_/g,'$1')
+    .replace(/[\u2018\u2019]/g,"'")
+    .replace(/[\u201c\u201d]/g,'"')
+    .replace(/:--/g,': ')
+    .replace(/--/g,', ')
+    .replace(/[\u2014\u2013]/g,', ')
+    .replace(/\u00e6/g,'ae').replace(/\u00c6/g,'Ae')
+    .replace(/\u0153/g,'oe').replace(/\u0152/g,'Oe')
+    .replace(/\s+/g,' ').trim()
+}
+
+async function gunzipBase64(b64){
+  const bin=atob(b64)
+  const raw=new Uint8Array(bin.length)
+  for(let i=0;i<bin.length;i++)raw[i]=bin.charCodeAt(i)
+  const stream=new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))
+  const buf=await new Response(stream).arrayBuffer()
+  return JSON.parse(new TextDecoder().decode(buf))
+}
+
+async function loadBookData(idx){
+  if(bookCache.has(idx))return bookCache.get(idx)
+  const b=BOOKS[idx]
+  const sections=await gunzipBase64(b.gz)
+  const flat=[]
+  const starts=[]
+  for(let s=0;s<sections.length;s++){
+    starts.push(flat.length)
+    const ps=splitPassages(sections[s][1])
+    for(let p=0;p<ps.length;p++)flat.push([s,p,ps[p]])
+  }
+  const data={sections,flat,starts}
+  bookCache.set(idx,data)
+  return data
+}
+
+function parseFragment(){
+  let h=location.hash||''
+  if((!h||h==='#')&&location.search){
+    const sp=new URLSearchParams(location.search).get('p')
+    if(sp)h='#'+sp
+  }
+  if(!h||h==='#')return null
+  const m=h.match(/^#([a-z0-9-]+)(?:\/(\d+)(?:\/(\d+))?)?$/)
+  if(!m)return null
+  const bIdx=BOOKS.findIndex(b=>b.id===m[1])
+  if(bIdx<0)return null
+  if(m[2]===undefined)return {book:bIdx,opener:true}
+  const a=Number(m[2])
+  if(!Number.isSafeInteger(a)||a<0)return null
+  if(m[3]!==undefined){
+    const c=Number(m[3])
+    if(!Number.isSafeInteger(c)||c<0)return null
+    return {book:bIdx,section:a,passage:c}
+  }
+  return {book:bIdx,flatIndex:a}
+}
+
+function buildShareUrl(){
+  const b=BOOKS[activeBook]
+  const [secIdx,pasIdx]=parts[at]
+  const frag='#'+b.id+'/'+secIdx+'/'+pasIdx
+  if(location.protocol==='http:'||location.protocol==='https:'){
+    return location.origin+location.pathname+frag
+  }
+  return 'https://kantiai.com/floppy/'+frag
+}
+
+function syncFragment(){
+  if(location.protocol==='file:'||!parts.length)return
+  const b=BOOKS[activeBook]
+  const [secIdx,pasIdx]=parts[at]
+  try{history.replaceState(null,'','#'+b.id+'/'+secIdx+'/'+pasIdx)}catch(_){}
+}
+
+function renderDiskLabel(){
+  const box=$('disk-label')
+  box.replaceChildren()
+  BOOKS.forEach((b,idx)=>{
+    const btn=document.createElement('button')
+    btn.type='button'
+    btn.className='title-btn'+(idx===activeBook?' active':'')
+    btn.dataset.book=b.id
+    btn.setAttribute('aria-pressed',idx===activeBook?'true':'false')
+    const name=document.createElement('span')
+    name.className='t-name'
+    name.textContent=b.title
+    const mark=document.createElement('span')
+    mark.className='t-mark'
+    mark.textContent=idx===activeBook?(busy?'||':'▶'):'▶'
+    btn.append(name,mark)
+    btn.onclick=()=>selectBook(idx,true,true)
+    box.append(btn)
+  })
+  const note=document.createElement('div')
+  note.className='label-note'
+  const left=document.createElement('span')
+  left.id='label-status'
+  left.textContent=busy?'Reading aloud':'Tap any title to listen'
+  const right=document.createElement('span')
+  right.textContent='1.44 MB'
+  note.append(left,right)
+  box.append(note)
+}
+
+function updateLabelActive(){
+  const btns=$('disk-label').querySelectorAll('.title-btn')
+  btns.forEach((btn,idx)=>{
+    btn.classList.toggle('active',idx===activeBook)
+    btn.setAttribute('aria-pressed',idx===activeBook?'true':'false')
+    const m=btn.querySelector('.t-mark')
+    if(m)m.textContent=idx===activeBook?(busy?'■':'▶'):'▶'
+  })
+  const st=$('label-status')
+  if(st)st.textContent=busy?'Reading aloud':'Tap any title to listen'
+}
+
+function display(){
+  if(!parts.length)return
+  const [secIdx,,text]=parts[at]
+  $('passage').textContent=text
+  chap.value=String(secIdx)
+  range.value=String(at)
+  $('pos').textContent=fmt(at+1)+' / '+fmt(parts.length)
+  $('prev').disabled=at<=0
+  $('next').disabled=at>=parts.length-1
+  const c=$('ink').getContext('2d')
+  c.clearRect(0,0,960,56)
+  syncFragment()
+}
+
+function idle(){
+  stop()
+  busy=false
+  go.textContent='\u25b6 Listen'
+  $('error').textContent=''
+  updateLabelActive()
+}
+
+async function selectBook(idx,useOpener,autoPlay,target){
+  const prevBook=activeBook
+  const wasBusy=busy
+  if(idx===prevBook&&useOpener&&autoPlay&&wasBusy){
+    idle()
+    return
+  }
+  stop()
+  const selId=epoch
+  busy=false
+  activeBook=idx
+  const b=BOOKS[idx]
+  $('book-title').textContent=b.title
+  $('book-author').textContent=b.author+' ('+b.year+')'
+  updateLabelActive()
+  const data=await loadBookData(idx)
+  if(epoch!==selId)return
+  parts=data.flat
+  sectionStarts=data.starts
+  chap.replaceChildren()
+  data.sections.forEach(([title],i)=>chap.add(new Option(title,String(i))))
+  range.max=String(Math.max(0,parts.length-1))
+
+  let nextAt=0
+  if(target&&target.section!==undefined){
+    if(target.section<data.sections.length){
+      const base=data.starts[target.section]
+      const end=target.section+1<data.starts.length?data.starts[target.section+1]:parts.length
+      if(base+target.passage<end)nextAt=base+target.passage
+      else nextAt=base
+    }
+  }else if(target&&target.flatIndex!==undefined){
+    nextAt=Math.min(target.flatIndex,parts.length-1)
+  }else if(useOpener){
+    const oSec=b.opener.section
+    const oPas=b.opener.passage
+    if(oSec<data.starts.length){
+      const cand=data.starts[oSec]+oPas
+      nextAt=cand<parts.length?cand:0
+    }
+  }
+  at=nextAt
+  display()
+  if(autoPlay)read()
+}
+
+function prefetchNext(bookIndex,nextIndex,runEpoch){
+  if(nextIndex>=parts.length)return
+  const raw=normalizeForSpeech(parts[nextIndex][2])
+  if(!raw)return
+  const key=bookIndex+':'+nextIndex
+  if(pcmCache.has(key))return
+  // Queue lookahead synthesis on the worker so next passage plays with zero pause
+  sayCached(key,raw).catch(()=>{})
+}
+
+async function read(){
+  const id=++epoch
+  const bookAtStart=activeBook
+  const indexAtStart=at
+  busy=true
+  go.textContent='\u25a0 Stop'
+  $('error').textContent=''
+  updateLabelActive()
+  try{
+    await unlock()
+    if(epoch!==id)return
+    const raw=normalizeForSpeech(parts[indexAtStart][2])
+    const key=bookAtStart+':'+indexAtStart
+    const pcm=await sayCached(key,raw)
+    if(epoch!==id)return
+    prefetchNext(bookAtStart,indexAtStart+1,id)
+    const ink=$('ink').getContext('2d')
+    const peaks=[]
+    const bars=160
+    for(let j=0;j<bars;j++){
+      let peak=0
+      const a=Math.floor(j*pcm.length/bars)
+      const z=Math.floor((j+1)*pcm.length/bars)
+      for(let i=a;i<z;i++){const v=Math.abs(pcm[i]);if(v>peak)peak=v}
+      peaks.push(Math.min(26,1+peak/900))
+    }
+    sound(pcm,i=>{
+      ink.clearRect(0,0,960,56)
+      const end=i*960/pcm.length
+      for(let k=0;k<bars;k++){
+        const x=k*6
+        ink.fillStyle=x<end?'#d6483b':'#553c28'
+        ink.fillRect(x,28-peaks[k],3,peaks[k]*2)
+      }
+      ink.fillStyle='#d48c46'
+      ink.fillRect(end,2,2,52)
+    },()=>{
+      if(epoch!==id)return
+      if(at+1>=parts.length){
+        idle()
+        go.textContent='\u25b6 Replay end'
+        return
+      }
+      at++
+      display()
+      read()
+    })
+  }catch(e){
+    if(epoch===id){
+      idle()
+      $('error').textContent=e&&e.message?e.message:'Audio failed. Tap Listen to try again.'
+    }
+  }
+}
+
+function jump(nextAt){
+  const clamped=Math.max(0,Math.min(parts.length-1,nextAt))
+  const wasPlaying=busy
+  idle()
+  at=clamped
+  display()
+  if(wasPlaying)read()
+}
+
+go.onclick=()=>busy?idle():read()
+$('prev').onclick=()=>jump(at-1)
+$('next').onclick=()=>jump(at+1)
+chap.onchange=()=>{
+  const s=Number(chap.value)
+  if(s>=0&&s<sectionStarts.length)jump(sectionStarts[s])
+}
+range.onchange=()=>jump(Number(range.value))
+$('page-one').onclick=()=>{
+  idle()
+  at=0
+  display()
+  read()
+}
+$('share-line').onclick=()=>{
+  const b=BOOKS[activeBook]
+  const line=parts[at]?parts[at][2]:''
+  shareLink(buildShareUrl(),b.title+': "'+line+'"',$('share-line'))
+}
+$('save-local').onclick=()=>downloadBlob(SELF_HTML,'text/html;charset=utf-8',EDITION.file||'MONSTER.HTM')
+
+document.addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return
+  const tag=(e.target&&e.target.tagName)||''
+  if(tag==='SELECT'||tag==='INPUT'||tag==='TEXTAREA'||tag==='BUTTON'||tag==='A')return
+  if(e.code==='Space'){e.preventDefault();busy?idle():read()}
+  else if(e.code==='ArrowRight'&&at<parts.length-1){e.preventDefault();jump(at+1)}
+  else if(e.code==='ArrowLeft'&&at>0){e.preventDefault();jump(at-1)}
+})
+
+window.addEventListener('hashchange',()=>{
+  const parsed=parseFragment()
+  if(parsed){
+    selectBook(parsed.book,Boolean(parsed.opener),false,parsed)
+  }
+})
+
+// Boot UI immediately, warm voice worker and opening lines in background
+const FN=EDITION.file||'MONSTER.HTM'
+const IMGN=EDITION.image||'MONSTER.IMG'
+$('dl-img').href=IMGN;$('dl-img').download=IMGN
+$('dl-img').textContent='Take the whole disk ('+IMGN+', 1,474,560 bytes)'
+$('dl-htm').href=FN;$('dl-htm').download=FN
+$('dl-htm').textContent='Download '+FN
+$('save-local').textContent='Save a copy of '+FN
+$('top-bytes').textContent=fmt(bytes)+' bytes'
+$('disk-accounting').textContent=FN+': '+fmt(bytes)+' bytes inside a 1,474,560-byte FAT12 floppy image ('+fmt(1457664-bytes)+' data bytes free). Runs in your browser from the disk file.'
+renderDiskLabel()
+
+async function boot(){
+  const parsed=parseFragment()
+  if(parsed){
+    openedShared=true
+    await selectBook(parsed.book,Boolean(parsed.opener),false,parsed)
+  }else{
+    await selectBook(0,true,false,null)
+  }
+  // Background warm-up: decompress other books and pre-synthesize the 3 opening lines via Kanti Tiny 1.0.1
+  ;(async()=>{
+    try{
+      for(let i=0;i<BOOKS.length;i++){
+        if(busy||epoch>1)return
+        const d=await loadBookData(i)
+        if(busy||epoch>1)return
+        const b=BOOKS[i]
+        const oIdx=d.starts[b.opener.section]+b.opener.passage
+        if(oIdx<d.flat.length){
+          const key=i+':'+oIdx
+          if(!pcmCache.has(key)){
+            await sayCached(key,normalizeForSpeech(d.flat[oIdx][2]))
+          }
+        }
+      }
+    }catch(_){}
+  })()
+}
+boot()
+</script>
+</body>
+</html>

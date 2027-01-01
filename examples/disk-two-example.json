@@ -1,0 +1,20 @@
+{
+  "edition": "disk-two-example",
+  "title": "Disk Two: The Lantern on the Pier",
+  "page_title": "Disk Two: The Lantern on the Pier | Kanti Floppy Example",
+  "page_desc": "Minimal Disk Two example packed with Kanti Tiny 1.0.1 into a 1.44 MB FAT12 floppy disk image.",
+  "books": [
+    {
+      "id": "lantern-pier",
+      "title": "The Lantern on the Pier",
+      "author": "Kanti AI (Example Fixture)",
+      "year": 2027,
+      "source_file": "lantern-pier.txt",
+      "rights": "Original minimal example fixture dedicated to the public domain (CC0-1.0) by Kanti AI for Disk Two testing.",
+      "opener": {
+        "section_title": "Chapter 1: The Lantern on the Pier",
+        "starts_with": "The harbor bell rang once at midnight"
+      }
+    }
+  ]
+}
