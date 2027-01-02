@@ -8,7 +8,7 @@
     "github_tag": "https://github.com/kantiai/kanti-tts/releases/tag/v1.0.1",
     "github_commit": "885c4bd9a292bd1538ec7192a98d0431f23ce520",
     "npm_package": "kanti-tts@1.0.1",
-    "npm_tarball_url": "https://registry.npmjs.org/kanti-tts/-/kanti-tts-1.0.1.tgz",
+    "npm_tarball_url": "https://github.com/kantiai/kanti-floppy/releases/download/v1.0.0/kanti-tts-1.0.1.tgz",
     "npm_sha512_b64": "WCmJGDjwhzLkkGyDftinby3SBrrVOnK9unICn4vWX03T1megiSY6ANKGGeCt+AV2wCC4wsU/gNjpK/9f9uQgBQ==",
     "license": "Apache-2.0"
   },

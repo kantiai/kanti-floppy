@@ -35,13 +35,13 @@ python3 verify_fat12.py MONSTER.IMG --extract ./extracted-MONSTER.HTM
 
 Requires Python 3.10+ (standard library only).
 
-1. Download the three public-domain source texts (SHA-256 verified by `pack.py`) and the public `kanti-tts@1.0.1` npm tarball:
+1. Download the three public-domain source texts (SHA-256 verified by `pack.py`) and the `kanti-tts` 1.0.1 package, kept on the release page of this repository (SHA-512 verified by `pack.py`):
    ```sh
    mkdir -p sources
    curl -fsSL https://www.gutenberg.org/files/345/345-0.txt -o sources/345-0.txt
    curl -fsSL https://www.gutenberg.org/files/84/84-0.txt -o sources/84-0.txt
    curl -fsSL https://www.gutenberg.org/files/43/43-0.txt -o sources/43-0.txt
-   curl -fsSL https://registry.npmjs.org/kanti-tts/-/kanti-tts-1.0.1.tgz -o sources/kanti-tts-1.0.1.tgz
+   curl -fsSL https://github.com/kantiai/kanti-floppy/releases/download/v1.0.0/kanti-tts-1.0.1.tgz -o sources/kanti-tts-1.0.1.tgz
    ```
 2. Pack `MONSTER.HTM` and `MONSTER.IMG`:
    ```sh
